@@ -148,10 +148,48 @@ Forever yours ❤️`;
   /* ==========================================================
      5. KISS BUTTON — floating kiss emojis rising upward
      ========================================================== */
+    /* ==========================================================
+     5. PYAAR BUTTON: kiss emojis (existing) + floating hearts (new)
+     ========================================================== */
+
+  // NEW: hearts that drift upward and sway from side to side
+  function floatingHearts(x, y, count = 20) {
+    const hearts = ['💗', '💖', '💕', '🩷', '❤️'];
+
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('span');
+      el.className = 'burst';
+      el.textContent = pick(hearts);
+      el.style.left = `${x + rand(-60, 60)}px`;
+      el.style.top = `${y + rand(-10, 10)}px`;
+      fxLayer.appendChild(el);
+
+      const sway = rand(-40, 40);
+      const riseDist = rand(220, 340);
+
+      const anim = el.animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0 },
+          { transform: `translate(calc(-50% + ${sway / 2}px), calc(-50% - 60px)) scale(1)`, opacity: 1, offset: 0.3 },
+          { transform: `translate(calc(-50% + ${sway}px), calc(-50% - ${riseDist}px)) scale(1.1)`, opacity: 0 }
+        ],
+        {
+          duration: rand(1800, 2800),
+          delay: rand(0, 300),
+          easing: 'ease-out',
+          fill: 'both'
+        }
+      );
+      anim.onfinish = () => el.remove();
+    }
+  }
+
   const kissBtn = $('#kiss-btn');
 
   kissBtn.addEventListener('click', () => {
     const { x, y } = centerOf(kissBtn);
+
+    // Existing kiss emoji burst (unchanged)
     burst(x, y, ['💋', '😘', '💕', '💖'], 18, {
       rise: 140,
       minDist: 30,
@@ -159,7 +197,10 @@ Forever yours ❤️`;
       duration: [1400, 2200]
     });
 
-    hugMsg.textContent = 'Muahhh, one kiss for you, Rashmuuu! 💋';
+    // New floating hearts animation
+    floatingHearts(x, y, 22);
+
+    hugMsg.textContent = 'Here is some pyaar for you, Rashmuuu! 💗';
   });
 
   /* ==========================================================
