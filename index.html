@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Rashmuuu 💗</title>
+  <meta name="description" content="A romantic apology for Rashmuuu, with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated gradient backdrop -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+
+  <!-- Floating hearts are injected here by script.js -->
+  <div id="hearts-bg" aria-hidden="true"></div>
+
+  <!-- Layer for emoji bursts and cursor hearts -->
+  <div id="fx" aria-hidden="true"></div>
+
+  <!-- Optional music toggle (never autoplays) -->
+  <button id="music-btn" class="music-btn glass" type="button">🎵 Play music</button>
+
+  <main>
+
+    <!-- 2. HERO -->
+    <section class="hero">
+      <div class="teddy-wrap">
+        <span class="teddy" id="teddy">🧸</span>
+        <span class="teddy-heart">💗</span>
+      </div>
+
+      <h1 class="shimmer-title">Hey Rashmuuu! 🥺💗</h1>
+
+      <p class="hero-message">I am sorry Rashmuuu 💖 mera baccha maaf krdo 🥺❤️</p>
+
+      <p class="subtitle">
+        Please don't stay angry with me. You mean more to me than words can explain.
+      </p>
+
+      <div class="btn-row">
+        <button class="btn" id="hug-btn" type="button">Click for a Hug 🤗</button>
+        <button class="btn btn-alt" id="kiss-btn" type="button">Press for a Kiss 💋</button>
+      </div>
+
+      <p class="hug-msg" id="hug-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. PERSONAL APOLOGY LETTER -->
+    <section class="section">
+      <div class="glass letter-card">
+        <h2 class="section-title">A little letter for you 💌</h2>
+        <p class="letter-text" id="letter-text"></p>
+      </div>
+    </section>
+
+    <!-- 4. FORGIVENESS CHOICE -->
+    <section class="section">
+      <div class="glass decide-card">
+        <h2 class="section-title">Be honest with me... 🥺</h2>
+        <button class="btn" id="forgive-btn" type="button">Forgive Me? 🥺</button>
+
+        <div class="choices hidden" id="choices">
+          <button class="btn btn-yes" id="yes-btn" type="button">Yes, I forgive you ❤️</button>
+          <button class="btn btn-alt" id="angry-btn" type="button">Still Angry? 😭</button>
+          <p class="angry-msg" id="angry-msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REASONS WHY YOU ARE SPECIAL -->
+    <section class="section">
+      <h2 class="section-title big">Reasons Why You Are Special 💗</h2>
+      <div class="reason-grid">
+        <article class="glass reason-card">
+          <span class="reason-icon">😊</span>
+          <p>Your smile makes my day.</p>
+        </article>
+        <article class="glass reason-card">
+          <span class="reason-icon">👑</span>
+          <p>You are my favourite person.</p>
+        </article>
+        <article class="glass reason-card">
+          <span class="reason-icon">✨</span>
+          <p>Every moment with you is special.</p>
+        </article>
+        <article class="glass reason-card">
+          <span class="reason-icon">🌸</span>
+          <p>You make my world beautiful.</p>
+        </article>
+        <article class="glass reason-card">
+          <span class="reason-icon">🥰</span>
+          <p>I never want to lose your smile.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SECTION -->
+    <section class="section final">
+      <div class="glass final-card">
+        <h2 class="final-title">One Last Thing, Rashmuuu...</h2>
+        <p class="final-text">
+          Chahe kitni bhi nok-jhok ho, tum mere liye hamesha special rahogi.
+          Please maaf kar do na mera baccha. 🥺💖
+        </p>
+        <button class="btn btn-big" id="love-btn" type="button">I Love You Rashmuuu ❤️</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Full-screen celebration (shown when she forgives you) -->
+  <div class="overlay" id="celebration" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+    <div class="confetti-layer" id="confetti"></div>
+    <div class="celebrate-box glass">
+      <h2 id="celebrate-title">YAYYYY! My Rashmuuu forgave me! 🥹💖 I LOVE YOU SO MUCH, MERA BACCHA!</h2>
+      <button class="btn" id="close-btn" type="button">Close 💕</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
